@@ -1,13 +1,86 @@
 <!DOCTYPE html>
-<html>
-   <head>
-      <title>Hola Mundo!</title>
-   </head>
-   <body>
-     <h1>Trabajos Prácticos</h1>
-     <p>Listado de trabajos prácticos para la materia Plataformas Móviles</p>
-     <ul>
-       <li><a href="tp-1">Primer Trabajo</a></li>
-     </ul>
-   </body>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scouting Pro | Análisis de Planteles</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="brand">
+        <span class="brand-badge">SP</span>
+        <div>
+          <h1>Scouting Pro</h1>
+          <p class="subtitle">Plataforma de Análisis de Planteles</p>
+        </div>
+      </div>
+      <button id="btnVerShortlist" class="btn-outline" type="button">
+        Lista de Seguimiento (<span id="contadorShortlist">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Barra de búsqueda -->
+    <section class="search-panel">
+      <h2>Buscar Club o Selección</h2>
+      <form id="formBusqueda" class="search-form">
+        <input
+          type="text"
+          id="inputEquipo"
+          placeholder="Ej: Boca Juniors, River Plate, Real Madrid, Arsenal..."
+          required
+        />
+        <button type="submit" class="btn-primary">Analizar Plantel</button>
+      </form>
+      <div class="quick-tags">
+        <span>Sugerencias:</span>
+        <button type="button" class="tag-btn" data-team="Boca Juniors">Boca Juniors</button>
+        <button type="button" class="tag-btn" data-team="River Plate">River Plate</button>
+        <button type="button" class="tag-btn" data-team="Real Madrid">Real Madrid</button>
+        <button type="button" class="tag-btn" data-team="Manchester City">Manchester City</button>
+      </div>
+    </section>
+
+    <!-- Estado de carga / mensajes -->
+    <div id="estadoMensaje" class="status-box hidden"></div>
+
+    <!-- Ficha institucional del club -->
+    <section id="perfilClub" class="club-card hidden"></section>
+
+    <!-- Controles y grilla del plantel -->
+    <section id="seccionPlantel" class="squad-section hidden">
+      <div class="squad-header">
+        <h3>Plantel Profesional</h3>
+        <div class="filters" id="filtrosPosicion">
+          <button type="button" class="filter-btn active" data-pos="ALL">Todos</button>
+          <button type="button" class="filter-btn" data-pos="Goalkeeper">Arqueros</button>
+          <button type="button" class="filter-btn" data-pos="Defender">Defensores</button>
+          <button type="button" class="filter-btn" data-pos="Midfielder">Mediocampistas</button>
+          <button type="button" class="filter-btn" data-pos="Forward">Delanteros</button>
+        </div>
+      </div>
+      <div id="grillaJugadores" class="players-grid"></div>
+    </section>
+
+    <!-- Panel lateral / modal de Lista de Seguimiento -->
+    <section id="panelShortlist" class="shortlist-panel hidden">
+      <div class="shortlist-header">
+        <h3>Jugadores en Seguimiento (Shortlist)</h3>
+        <button id="btnCerrarShortlist" class="btn-outline" type="button">Cerrar</button>
+      </div>
+      <div id="listaShortlist" class="shortlist-items"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Scouting Pro &bull; Datos provistos por TheSportsDB API</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
 </html>
